@@ -1,0 +1,187 @@
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 62.5%;
+  font-family: "Outfit", sans-serif;
+}
+
+/* colors */
+
+:root {
+  --clr-hover: hsl(178, 100%, 50%);
+  --clr-main-text: hsl(0, 0%, 100%);
+  --clr-main-background: hsl(217, 54%, 11%);
+  --clr-card-background: hsl(216, 50%, 16%);
+  --clr-text: hsl(215, 51%, 70%);
+}
+
+/* font */
+/* outfit-300 - latin */
+@font-face {
+  font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+  font-family: "Outfit";
+  font-style: normal;
+  font-weight: 300;
+  src: url("./outfit-v14-latin-300.woff2") format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+}
+/* outfit-regular - latin */
+@font-face {
+  font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+  font-family: "Outfit";
+  font-style: normal;
+  font-weight: 400;
+  src: url("./outfit-v14-latin-regular.woff2") format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+}
+/* outfit-600 - latin */
+@font-face {
+  font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+  font-family: "Outfit";
+  font-style: normal;
+  font-weight: 600;
+  src: url("./outfit-v14-latin-600.woff2") format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+}
+
+/* footer */
+.attribution {
+  font-size: 11px;
+  text-align: center;
+  font-weight: 600;
+  margin-top: 2.2rem;
+  color: var(--clr-main-text);
+}
+.attribution a {
+  color: var(--clr-hover);
+}
+
+body {
+  background-color: var(--clr-main-background);
+}
+
+.main-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  margin: 2.2rem;
+}
+
+.wrapper {
+  max-width: 38rem;
+  background-color: var(--clr-card-background);
+  padding: 2.2rem;
+  border-radius: 1.8rem;
+}
+
+.nft-image {
+  position: relative;
+}
+
+.nft-photo {
+  display: block;
+  max-width: 38rem;
+  width: 100%;
+  height: auto;
+  border-radius: 1.4rem;
+  background-color: var(--clr-text);
+}
+
+.img-overlay {
+  position: absolute;
+  left: 0;
+  top: 0;
+  max-width: 38rem;
+  width: 100%;
+  height: 100%;
+  border-radius: 1.4rem;
+  background-color: hsla(178, 100%, 50%, 0.5);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.5s ease-in-out;
+}
+
+.img-overlay img {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* hover */
+.nft-image:hover .img-overlay {
+  visibility: visible;
+  opacity: 1;
+}
+
+.nft-name {
+  margin: 2.2rem 0;
+  font-size: 2.4rem;
+  color: var(--clr-main-text);
+}
+
+.nft-details {
+  color: var(--clr-text);
+  font-size: 1.8rem;
+}
+
+.details {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 2.2rem 0;
+}
+
+.icon,
+.days {
+  display: flex;
+  align-items: center;
+}
+
+.data,
+.remaining-days {
+  padding-left: 1.4rem;
+  font-size: 1.8rem;
+  color: var(--clr-text);
+}
+
+.data {
+  color: var(--clr-hover);
+}
+
+hr {
+  border-color: var(--clr-text);
+}
+
+.creator-details {
+  display: flex;
+  align-items: center;
+  padding: 2.2rem 0;
+}
+
+.creator-photo {
+  max-width: 4rem;
+  border: 0.2rem solid var(--clr-main-text);
+  border-radius: 50%;
+}
+
+.creator-name {
+  margin-left: 2.2rem;
+  font-size: 1.6rem;
+  color: var(--clr-text);
+}
+
+span {
+  color: var(--clr-main-text);
+}
+
+/* hovering */
+span:hover,
+.nft-name:hover {
+  color: var(--clr-hover);
+  cursor: pointer;
+}
